@@ -1,4 +1,24 @@
-# AUI Start Link - Mini Incubator Platform
+# AUI Start Link
+
+**[Try mentor matching](https://myriamlmiii.github.io/myriamlmiii/#incubator)** · [Run the app](#run-the-directory) · [Tests](test_directory.py)
+
+## Run the directory
+
+The default mode uses three fictional student projects. No credentials or database are needed.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest -v
+python -m streamlit run app.py
+```
+
+### Connected deployments
+
+Set `AUI_MODE=connected`, `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the host environment. Use a hosted Supabase project with email authentication, confirmed email addresses and an approved access policy. The directory expects a `projects` table with `Name`, `Field`, `Status` and numeric `Funding` fields. It reads at most 200 rows. Enable row-level security and review access for both anonymous and authenticated users before connecting it. Interest metadata does not grant permissions.
+
+The optional `db.py` connection check runs separately and requires psycopg2 and a local `DATABASE_URL`. Keep database credentials out of the web app. The local tests cover filtering, denied sessions and the query projection. Real account provisioning requires a separate staging test.
 
 ## Founder's Story
 
