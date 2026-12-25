@@ -1,23 +1,20 @@
-import psycopg2
+"""Optional database connectivity check, independent of the web app."""
+import os
 
-# Connection parameters
-params = {
-    "database": "postgres",
-    "user": "postgres.jleuwlzwsljgjpnjxqsy",
-    "password": "fumertue123@",
-    "host": "aws-0-us-west-1.pooler.supabase.com",
-    "port": "5432"
-}
 
-# Establishing the connection
-conn = psycopg2.connect(**params)
-cursor = conn.cursor()
+def main():
+    import psycopg2
 
-# Example query
-cursor.execute("SELECT version();")
-record = cursor.fetchone()
-print("You are connected to - ", record)
+    dsn = os.environ.get("DATABASE_URL")
+    if not dsn:
+        raise SystemExit("Set DATABASE_URL in your local environment.")
+    try:
+        connection = psycopg2.connect(dsn, connect_timeout=5, sslmode="require")
+    except psycopg2.Error:
+        raise SystemExit("Connection failed. Check your local configuration.") from None
+    connection.close()
+    print("Connection successful")
 
-# Closing the connection
-cursor.close()
-conn.close()
+
+if __name__ == "__main__":
+    main()
